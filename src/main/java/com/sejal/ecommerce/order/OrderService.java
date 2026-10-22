@@ -2,6 +2,8 @@ package com.sejal.ecommerce.order;
 
 import com.sejal.ecommerce.cart.CartItem;
 import com.sejal.ecommerce.cart.CartItemRepository;
+import com.sejal.ecommerce.common.exception.BusinessRuleViolationException;
+import com.sejal.ecommerce.common.exception.ResourceNotFoundException;
 import com.sejal.ecommerce.product.ProductService;
 import com.sejal.ecommerce.user.User;
 import com.sejal.ecommerce.user.UserRepository;
@@ -44,7 +46,7 @@ public class OrderService {
         User user = getUser(userId);
         List<CartItem> cartItems = cartItemRepository.findByUser(user);
         if (cartItems.isEmpty()) {
-            throw new IllegalStateException("Cart is empty");
+            throw new BusinessRuleViolationException("Cart is empty");
         }
 
         List<OrderItem> orderItems = new ArrayList<>();
@@ -84,7 +86,7 @@ public class OrderService {
 
     private User getUser(Long userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with id " + userId));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + userId));
     }
     
     private OrderResponseDTO mapToDTO(Order order) {
