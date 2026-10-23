@@ -3,6 +3,7 @@ package com.sejal.ecommerce.order;
 import com.sejal.ecommerce.common.crypto.Sha256;
 import com.sejal.ecommerce.common.exception.BusinessRuleViolationException;
 import com.sejal.ecommerce.common.exception.InvalidRequestException;
+import com.sejal.ecommerce.common.observability.LogExecutionTime;
 import com.sejal.ecommerce.order.IdempotencyKeyStore.StoredResponse;
 
 import org.slf4j.Logger;
@@ -25,6 +26,7 @@ import java.util.regex.Pattern;
 // starts over, finds the committed key and replays the stored response. If the first request
 // rolls back (out of stock, empty cart), its key row disappears with it and the key stays usable.
 @Service
+@LogExecutionTime
 public class OrderPlacementService {
 
     private static final Logger log = LoggerFactory.getLogger(OrderPlacementService.class);

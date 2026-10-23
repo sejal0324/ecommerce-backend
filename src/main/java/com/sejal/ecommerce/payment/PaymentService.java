@@ -3,6 +3,7 @@ package com.sejal.ecommerce.payment;
 import com.sejal.ecommerce.common.exception.BusinessRuleViolationException;
 import com.sejal.ecommerce.common.exception.ConflictException;
 import com.sejal.ecommerce.common.exception.UpstreamServiceException;
+import com.sejal.ecommerce.common.observability.LogExecutionTime;
 import com.sejal.ecommerce.order.Order;
 import com.sejal.ecommerce.order.OrderService;
 
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@LogExecutionTime
 public class PaymentService {
 
     private static final Logger log = LoggerFactory.getLogger(PaymentService.class);
